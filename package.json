@@ -1,0 +1,14 @@
+{
+  "name": "abi-calldata-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Encode EVM function calldata from a JSON ABI and CLI arguments.",
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check": "node --experimental-strip-types --check src/abi.ts && node --experimental-strip-types --check src/cli.ts"
+  },
+  "author": "Wyatt Bennett",
+  "license": "MIT"
+}

@@ -31,6 +31,14 @@ test('encodes a dynamic string tail', () => {
   assert.ok(data.endsWith(Buffer.from('hello').toString('hex').padEnd(64, '0')));
 });
 
+test('encodes bool and fixed bytes values', () => {
+  const abi = parseAbi(JSON.stringify([{ type: 'function', name: 'setFlag', inputs: [{ type: 'bool' }, { type: 'bytes4' }] }]));
+  const fn = findFunction(abi, 'setFlag', 2);
+  const data = encodeFunctionCall(fn, ['true', '0xdeadbeef']);
+  assert.ok(data.includes('deadbeef'));
+  assert.ok(data.includes('0'.repeat(63) + '1'));
+});
+
 test('rejects missing functions', () => {
   const abi = parseAbi(erc20);
   assert.throws(() => findFunction(abi, 'mint', 2), /function not found/);
